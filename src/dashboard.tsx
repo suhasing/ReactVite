@@ -8,6 +8,7 @@ type Product = {
     description: string
     price: number
     category: string
+    Action: string
 }
 
 const Dashboard = () => {
@@ -17,6 +18,7 @@ const Dashboard = () => {
         { field: 'description' },
         { field: 'price' },
         { field: 'category' },
+        { field: 'Action', cellRenderer: EditActionRenderer}
     ]
     const defaultColDef = {
         flex: 1,
@@ -57,4 +59,13 @@ const Dashboard = () => {
     )
 }
 
+const EditActionRenderer = (props: any) => {
+    const handleEdit = () => {
+        alert(`Editing product: ${props.data.title}`);
+    }
+    return (
+        <button onClick={handleEdit}>Edit</button>
+    )
+}
 export default Dashboard
+export { EditActionRenderer }
